@@ -51,7 +51,7 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | C4 | Sessions sécurisées : routes d'emprunt protégées par le JWT du cookie, identité lue dans le jeton, jamais dans le corps de la requête. Protection posée au branchement dans `server.js` avec le `authenticateToken` existant (`router.use('/api/loans', authenticateToken, loansRouter)`) : le secret n'est pas recopié | 3.2 « Sessions sécurisées » | fait (`0e4a12b`, `9dc7001`) : `server.js`, `req.user.id` seul utilisé |
 | C5 | Intégrité : emprunt et changement de statut du livre atomiques (transaction ou `UPDATE … WHERE statut = 'disponible'` + contrôle des lignes modifiées) | Sujet : « garantir la confidentialité, l'intégrité et la sécurité des données » | fait (`0e4a12b`, `9dc7001`) : `UPDATE` conditionnel + compensation ; retour en une requête |
 | C6 | Requêtes SQL préparées, entrées validées côté serveur (id numérique, date valide), erreurs sans détail technique ni plantage du serveur | Idem | fait (`0e4a12b`, `9dc7001`) : requêtes préparées, `bookId` / id / date validés, aucun `throw`, 500 générique |
-| C7 | Aucun secret en dur dans le code ajouté : lu par variable d'environnement, `.env` non versionné, `.env.example` fourni | Règle de l'équipe ; 3.2 | en cours : aucun secret ajouté ; `.env.example` (`PORT`, `BASE_URL`) à faire au déploiement |
+| C7 | Aucun secret en dur dans le code ajouté : lu par variable d'environnement, `.env` non versionné, `.env.example` fourni | Règle de l'équipe ; 3.2 | fait : aucun secret ajouté ; `DB_*` et `JWT_SECRET` lus dans l'environnement (`351ad64`), noms et rôles dans `docs/deploiement.md` |
 | C8 | Charte graphique : bleu `#007BFF` (boutons, liens, en-têtes), gris `#6C757D` (texte, bordures), fond blanc, police Roboto (Arial pour notes), icônes d'une bibliothèque uniforme (FontAwesome ou Material Icons) | 5.1 à 5.4 | en cours (`9dc7001`) : couleurs et police de la charte ; icônes à la fin si le temps le permet |
 | C9 | Le nouveau front suit les composants et le style existants (`Template`, `style.css`, `fetch` + `credentials: 'include'`) | Cohérence avec l'existant | fait (`0e4a12b`, `9dc7001`) : `Template`, `fetch` + `credentials: 'include'`, classes dédiées dans `styles/loans.css` |
 
@@ -70,7 +70,7 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | L9 | Extraits de code | `exam-presentation` | présentation | à faire |
 | L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | à faire |
 | L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | en cours : commits au fil de l'eau sur `main` |
-| L12 | Site déployé en ligne (voulu, fait **en dernier** si le temps le permet) | `exam-deployment` | Render (API + front) + base alwaysdata | à faire |
+| L12 | Site déployé en ligne (voulu, fait **en dernier** si le temps le permet) | `exam-deployment` | Render (API + front) + base alwaysdata | fait : <https://bloc-3-exam.onrender.com> (commit `816e5b4`), vérifié en ligne en lecture seule (curl, Chrome et WebKit) ; `docs/deploiement.md` |
 
 La présentation doit contenir, dans cet ordre : Introduction, Modélisation de l'application, Schéma de la Base de
 Données, Choix technologiques, Implémentation de la sécurité, Tests, Démonstration (captures + extraits de code),
@@ -103,9 +103,9 @@ Conclusion.
 | B1 | `app.js` : `baseUrl` et `path` non définis ; port lu dans `PORT` (comme dans la version d'origine du formateur) | Le serveur plante au démarrage, en local comme en production ; Render impose son port | fait : `991c612`, démarrage vérifié |
 | B2 | `client/vite.config.js` : proxy `/api` → `http://localhost:3000` | En local, le front (5173) ne joint pas l'API ; le proxy évite de toucher au CORS et reproduit la production (même origine) | fait : `991c612`, livres, connexion et session testés via `localhost:5173/api` |
 | B3 | `.gitignore` : ignorer `webpub/` | Dossier de build du front (`vite build` → `../webpub`), régénéré à chaque build | fait : `991c612` |
+| B4 | Réécriture Render `/api/*` vers l'API | Même rôle que B2 en production ; au moment du déploiement (L12) | fait : `/api/*` réécrit vers l'API, lien direct `/loans` servi, cookie posé sur le domaine du front |
 | B5 | Base locale : `docker-compose.yml` (MariaDB 11.8, init `library.sql` puis `loans.sql`) | MySQL Homebrew inutilisable ; même moteur que la production | fait : `996f1bf`, `database.js` d'origine connecté |
-| B6 | README : lancement local à jour (`docker compose up -d`, proxy, plus besoin de commenter `vite.config.js`) | Le correcteur doit pouvoir lancer le projet | à faire |
-| B4 | Réécriture Render `/api/*` vers l'API | Même rôle que B2 en production ; au moment du déploiement (L12) | à faire |
+| B6 | README : lancement local à jour (`docker compose up -d`, proxy, plus besoin de commenter `vite.config.js`) | Le correcteur doit pouvoir lancer le projet | fait (à committer) : `README.md` (`docker compose up -d`, `npm ci`, proxy, tests, version en ligne) |
 
 `client/.env` et `client/.env.production` restent ignorés par le `.gitignore` : ils ne contiennent que `VITE_BASE_URL`,
 et sans eux le code retombe sur `/`, ce qui convient avec le proxy (B2) et en production. La copie locale de
@@ -129,7 +129,10 @@ formatées par SQL (`DATE_FORMAT(…, '%Y-%m-%d')`), sans modifier `database.js`
   Pas de CAPTCHA sur l'ajout (cahier 2.2).
 - `router/users.js` `GET /pass/:pass` : route de test exposée (« For Test Only »).
 - `server.js` et `router/users.js` : secret JWT en dur (`"HelloThereImObiWan"`), dupliqué ; `services/database.js`,
-  `config/library.sql` et `docs/MySQL.md` : mot de passe MySQL en dur et versionné (dépôt public).
+  `config/library.sql` et `docs/MySQL.md` : mot de passe MySQL en dur et versionné (dépôt public). **Corrigé pour la
+  production** (`351ad64`) : `JWT_SECRET` et `DB_*` lus dans l'environnement, secret généré sur Render (un jeton
+  forgé avec l'ancien secret est refusé en ligne : 403). Reste : les anciennes valeurs servent de valeurs par défaut
+  en local, et le secret reste dupliqué dans deux fichiers.
 - Connexion : messages distincts « Utilisateur non trouvé » / « Mot de passe incorrect » (énumération des comptes),
   jeton aussi renvoyé dans le JSON (annule l'intérêt de `httpOnly`), cookie `secure: false`, aucune limite de
   tentatives.
