@@ -61,9 +61,9 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | --- | --- | --- | --- | --- |
 | L1 | Présentation PowerPoint ou PDF, **nommée avec nom et prénom**, déposée sur Managexam avant la fin des 4 h | `exam-presentation` | Managexam ; exports dans `presentation/` (non versionné) | à faire |
 | L2 | Introduction : importance d'une gestion efficace des emprunts et retours pour une librairie | `exam-presentation` | présentation | à faire |
-| L3 | Modélisation : architecture choisie, flux de données, interaction utilisateur | `exam-modelling` | `docs/modelisation.md` + présentation | en cours : architecture, cas d'utilisation, séquences emprunt et retour ; rendu Mermaid vérifié, rendu GitHub à vérifier après le push |
+| L3 | Modélisation : architecture choisie, flux de données, interaction utilisateur | `exam-modelling` | `docs/modelisation.md` + présentation | fait : `b5621c4` (architecture, cas d'utilisation, séquences emprunt et retour), rendu GitHub vérifié ; reste la slide |
 | L4 | Schéma de la base : tables concernées par l'emprunt et le retour, avec leurs relations | `exam-db-schema` | `docs/schema-bdd.md` + présentation | en cours : schéma validé, SQL écrit et testé, reste la slide |
-| L5 | Choix technologiques : justification des langages, frameworks et outils | `exam-components` | `docs/choix-composants.md` + présentation | à faire |
+| L5 | Choix technologiques : justification des langages, frameworks et outils | `exam-components` | `docs/choix-composants.md` + présentation | fait : `docs/choix-composants.md` (existant, réutilisé, ajouté) ; reste la slide |
 | L6 | Implémentation de la sécurité : confidentialité, intégrité, sécurité des données | — | présentation (+ failles héritées ci-dessous) | à faire |
 | L7 | Tests : tests effectués, problèmes rencontrés, solutions | `exam-test-procedure` | `docs/procedure-tests.md` + présentation | à faire |
 | L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | à faire |
