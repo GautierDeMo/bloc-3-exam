@@ -1,0 +1,28 @@
+# Local database only (the API and the front run with Node, see README).
+# MariaDB 11.8: same engine as production.
+# The init scripts run only on an empty volume. To replay them (this wipes the local data):
+#   docker compose down -v && docker compose up -d
+services:
+  db:
+    image: mariadb:11.8
+    container_name: bloc3_library_db
+    environment:
+      # Default database for the init scripts (loans.sql has no USE statement).
+      MARIADB_DATABASE: library
+      # Root is not used by the app: random password, printed once in the container logs.
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      # Run in alphabetical order: tables and users first, then the loans.
+      - ./config/library.sql:/docker-entrypoint-initdb.d/01-library.sql:ro
+      - ./config/loans.sql:/docker-entrypoint-initdb.d/02-loans.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
