@@ -65,7 +65,7 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | L4 | Schéma de la base : tables concernées par l'emprunt et le retour, avec leurs relations | `exam-db-schema` | `docs/schema-bdd.md` + présentation | en cours : schéma validé, SQL écrit et testé, reste la slide |
 | L5 | Choix technologiques : justification des langages, frameworks et outils | `exam-components` | `docs/choix-composants.md` + présentation | fait : `docs/choix-composants.md` (existant, réutilisé, ajouté) ; reste la slide |
 | L6 | Implémentation de la sécurité : confidentialité, intégrité, sécurité des données | — | présentation (+ failles héritées ci-dessous) | à faire |
-| L7 | Tests : tests effectués, problèmes rencontrés, solutions | `exam-test-procedure` | `docs/procedure-tests.md` + présentation | à faire |
+| L7 | Tests : tests effectués, problèmes rencontrés, solutions | `exam-test-procedure` | `docs/procedure-tests.md` + présentation | fait : `tests/loans.api.test.sh` 38/38 (deux exécutions), vérifications manuelles parcourues dans Chrome et WebKit ; prérequis à reporter dans le README (B6) ; reste la slide |
 | L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | à faire |
 | L9 | Extraits de code | `exam-presentation` | présentation | à faire |
 | L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | à faire |
