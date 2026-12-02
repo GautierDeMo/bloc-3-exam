@@ -39,7 +39,7 @@ erDiagram
     }
 
     emprunts:::added
-    classDef added fill:#7c3aed,color:#fff
+    classDef added fill:#ddd6fe,stroke:#5b21b6,color:#1f1f1f
 ```
 
 Lecture des liens (notation « pattes de corbeau ») : un utilisateur effectue **zéro, un ou plusieurs** emprunts ; un
