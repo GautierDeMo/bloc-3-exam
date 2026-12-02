@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MAX_LOAN_DAYS, formatDate, notifyLoansChanged, todayPlusDays } from '../utils/dates'
 import './../styles/loans.css'
@@ -65,7 +65,7 @@ const BorrowForm = ({ bookId, status, onBorrowed }) => {
     if (!user) {
         return (
             <div className="loan-box">
-                <p>Ce livre est disponible. <Link to="/login">Connectez-vous</Link> pour l'emprunter.</p>
+                <p>Ce livre est disponible. <Link to="/login">Connectez-vous</Link> pour l&apos;emprunter.</p>
             </div>
         )
     }

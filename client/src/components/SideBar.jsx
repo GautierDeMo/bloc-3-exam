@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './../styles/sidebar.css'
 import './../styles/loans.css'
@@ -48,7 +48,7 @@ const Sidebar = ({userT}) => {
                 else throw new Error("Account not found")
             })
             .then(data => setUser(data.user))
-            .catch(error => setUser(null))
+            .catch(() => setUser(null))
     }, [userT])
 
     const handleLogout = () => {

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MAX_LOAN_DAYS, formatDate, notifyLoansChanged } from '../utils/dates'
 import './../styles/loans.css'
@@ -83,7 +83,7 @@ const MyLoans = () => {
             {error && <p className="loan-error" role="alert">{error}</p>}
 
             {loans.length === 0 ? (
-                <p>Vous n'avez encore emprunté aucun livre. <Link to="/books">Voir la liste des livres</Link></p>
+                <p>Vous n&apos;avez encore emprunté aucun livre. <Link to="/books">Voir la liste des livres</Link></p>
             ) : (
                 <div className="loans-table-wrapper">
                     <table className="loans-table">

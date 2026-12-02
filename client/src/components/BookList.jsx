@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './../styles/booklist.css'
 
@@ -23,7 +23,7 @@ const BookList = () => {
                 else throw new Error("Account not found")
             })
             .then(data => setUserRole(data.user.role || 'Guest'))
-            .catch(error => setUserRole('Guest'))
+            .catch(() => setUserRole('Guest'))
     }, [])
 
     const handleAddBook = () => {
@@ -73,7 +73,7 @@ const BookList = () => {
             {userRole === 'admin' && (
                 <button onClick={handleAddBook}>Ajouter un livre</button>
             )}
-            <button onClick={handleHome}>Retour à l'accueil</button>
+            <button onClick={handleHome}>Retour à l&apos;accueil</button>
         </div>
     );
 };

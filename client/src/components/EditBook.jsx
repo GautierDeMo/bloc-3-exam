@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 const base = import.meta.env.VITE_BASE_URL || '/'
 
@@ -71,7 +71,7 @@ const EditBook = () => {
                 </ul>
             )}
             <form onSubmit={handleSubmit}>
-                <label htmlFor="cover">URL de l'image :</label>
+                <label htmlFor="cover">URL de l&apos;image :</label>
                 <input
                     type="text"
                     name="cover"

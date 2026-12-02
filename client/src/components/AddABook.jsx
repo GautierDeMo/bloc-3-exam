@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const AddBook = () => {
@@ -71,7 +71,7 @@ const AddBook = () => {
                         </ul>
                     )}
                     <form onSubmit={handleSubmit}>
-                        <label htmlFor="cover">URL de l'image :</label>
+                        <label htmlFor="cover">URL de l&apos;image :</label>
                         <input
                             type="text"
                             name="cover"

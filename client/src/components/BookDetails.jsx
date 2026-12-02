@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import BorrowForm from './BorrowForm';
 const base = import.meta.env.VITE_BASE_URL || '/'
@@ -22,7 +22,7 @@ const BookDetails = () => {
         })
             .then(response => response.json())
             .then(data => setUserRole(data.role))
-            .catch(error => setUserRole('Guest'));
+            .catch(() => setUserRole('Guest'));
     }, [bookId]);
 
     const handleBack = () => {
@@ -49,7 +49,7 @@ const BookDetails = () => {
                 <p>Auteur : {book.auteur}</p>
                 <p>Année de publication : {book.date_publication}</p>
                 <p>ISBN : {book.isbn}</p>
-                <p>URL de l'image : {book.photo_url}</p>
+                <p>URL de l&apos;image : {book.photo_url}</p>
             </div>
             <BorrowForm
                 bookId={bookId}

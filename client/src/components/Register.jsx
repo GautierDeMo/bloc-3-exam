@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 const Register = () => {
@@ -76,7 +76,7 @@ const base = import.meta.env.VITE_BASE_URL || '/'
                     onChange={(e) => setPassword(e.target.value)}
                     required
                 />
-                <button type="submit">S'inscrire</button>
+                <button type="submit">S&apos;inscrire</button>
             </form>
             {error && <p>{error}</p>}
             <p>Vous avez déjà un compte ? <a href={`${base}/login`}>Connectez-vous ici</a>.</p>
