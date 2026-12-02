@@ -59,16 +59,16 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 
 | # | Livrable | Skill | Où | Statut |
 | --- | --- | --- | --- | --- |
-| L1 | Présentation PowerPoint ou PDF, **nommée avec nom et prénom**, déposée sur Managexam avant la fin des 4 h | `exam-presentation` | Managexam ; exports dans `presentation/` (non versionné) | à faire |
-| L2 | Introduction : importance d'une gestion efficace des emprunts et retours pour une librairie | `exam-presentation` | présentation | à faire |
-| L3 | Modélisation : architecture choisie, flux de données, interaction utilisateur | `exam-modelling` | `docs/modelisation.md` + présentation | fait : `b5621c4` (architecture, cas d'utilisation, séquences emprunt et retour), rendu GitHub vérifié ; reste la slide |
-| L4 | Schéma de la base : tables concernées par l'emprunt et le retour, avec leurs relations | `exam-db-schema` | `docs/schema-bdd.md` + présentation | en cours : schéma validé, SQL écrit et testé, reste la slide |
-| L5 | Choix technologiques : justification des langages, frameworks et outils | `exam-components` | `docs/choix-composants.md` + présentation | fait : `docs/choix-composants.md` (existant, réutilisé, ajouté) ; reste la slide |
-| L6 | Implémentation de la sécurité : confidentialité, intégrité, sécurité des données | — | présentation (+ failles héritées ci-dessous) | à faire |
-| L7 | Tests : tests effectués, problèmes rencontrés, solutions | `exam-test-procedure` | `docs/procedure-tests.md` + présentation | fait : `tests/loans.api.test.sh` 38/38 (deux exécutions), vérifications manuelles parcourues dans Chrome et WebKit ; prérequis à reporter dans le README (B6) ; reste la slide |
-| L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | à faire |
-| L9 | Extraits de code | `exam-presentation` | présentation | à faire |
-| L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | à faire |
+| L1 | Présentation PowerPoint ou PDF, **nommée avec nom et prénom**, déposée sur Managexam avant la fin des 4 h | `exam-presentation` | Managexam ; exports dans `presentation/` (non versionné) | fait : `presentation/DE-MAUROY-Gautier-bloc3-emprunts.pptx` et `.pdf` (17 slides, export Canva) ; **reste le dépôt sur Managexam avant 18 h** |
+| L2 | Introduction : importance d'une gestion efficace des emprunts et retours pour une librairie | `exam-presentation` | présentation | fait : slide 2 |
+| L3 | Modélisation : architecture choisie, flux de données, interaction utilisateur | `exam-modelling` | `docs/modelisation.md` + présentation | fait : `b5621c4`, slides 5 à 8 (architecture, cas d'utilisation, séquences emprunt et retour) |
+| L4 | Schéma de la base : tables concernées par l'emprunt et le retour, avec leurs relations | `exam-db-schema` | `docs/schema-bdd.md` + présentation | fait : `docs/schema-bdd.md`, slide 10 |
+| L5 | Choix technologiques : justification des langages, frameworks et outils | `exam-components` | `docs/choix-composants.md` + présentation | fait : `docs/choix-composants.md`, slide 9 |
+| L6 | Implémentation de la sécurité : confidentialité, intégrité, sécurité des données | — | présentation (+ failles héritées ci-dessous) | fait : slides 11 (sécurité, avec extrait de code) et 12 (limites) |
+| L7 | Tests : tests effectués, problèmes rencontrés, solutions | `exam-test-procedure` | `docs/procedure-tests.md` + présentation | fait : `tests/loans.api.test.sh` 38/38, `docs/procedure-tests.md`, slide 13 |
+| L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | fait : slides 3 et 4 (emprunt, mes emprunts, retour), captures locales |
+| L9 | Extraits de code | `exam-presentation` | présentation | fait : extrait de `router/loans.js`, slide 11 |
+| L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | fait : slide 16 |
 | L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | en cours : commits au fil de l'eau sur `main` |
 | L12 | Site déployé en ligne (voulu, fait **en dernier** si le temps le permet) | `exam-deployment` | Render (API + front) + base alwaysdata | fait : <https://bloc-3-exam.onrender.com> (commit `816e5b4`), vérifié en ligne en lecture seule (curl, Chrome et WebKit) ; `docs/deploiement.md` |
 
