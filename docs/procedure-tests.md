@@ -90,5 +90,6 @@ locales).
 ## 4. Dernière exécution
 
 2026-12-02 à 16:25, base locale MariaDB 11.8 avec les données de démo : **38/38 tests réussis**, deux exécutions de
-suite (le nettoyage remet la base dans son état de démo). Les vérifications manuelles ont été parcourues dans Chrome
+suite (le nettoyage remet la base dans son état de démo). Relancé à 17:30 après la refonte de lisibilité du script
+(`3855286`) : 38/38. Les vérifications manuelles ont été parcourues dans Chrome
 et WebKit, sur ordinateur et téléphone, avec l'outil de vérification visuelle (captures pour la présentation).

@@ -80,3 +80,4 @@ Avec la base et l'API lancées :
 - [`docs/choix-composants.md`](docs/choix-composants.md) : choix technologiques
 - [`docs/notes-techniques.md`](docs/notes-techniques.md) : atomicité, validation et format des dates
 - [`docs/deploiement.md`](docs/deploiement.md) : mise en ligne
+- `docs/MySQL.md` et `docs/FileZila.md` : documentation du projet fourni (serveur du formateur), non utilisée ici

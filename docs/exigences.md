@@ -52,14 +52,14 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | C5 | Intégrité : emprunt et changement de statut du livre atomiques (transaction ou `UPDATE … WHERE statut = 'disponible'` + contrôle des lignes modifiées) | Sujet : « garantir la confidentialité, l'intégrité et la sécurité des données » | fait (`0e4a12b`, `9dc7001`) : `UPDATE` conditionnel + compensation ; retour en une requête |
 | C6 | Requêtes SQL préparées, entrées validées côté serveur (id numérique, date valide), erreurs sans détail technique ni plantage du serveur | Idem | fait (`0e4a12b`, `9dc7001`) : requêtes préparées, `bookId` / id / date validés, aucun `throw`, 500 générique |
 | C7 | Aucun secret en dur dans le code ajouté : lu par variable d'environnement, `.env` non versionné, `.env.example` fourni | Règle de l'équipe ; 3.2 | fait : aucun secret ajouté ; `DB_*` et `JWT_SECRET` lus dans l'environnement (`351ad64`), noms et rôles dans `docs/deploiement.md` |
-| C8 | Charte graphique : bleu `#007BFF` (boutons, liens, en-têtes), gris `#6C757D` (texte, bordures), fond blanc, police Roboto (Arial pour notes), icônes d'une bibliothèque uniforme (FontAwesome ou Material Icons) | 5.1 à 5.4 | en cours (`9dc7001`) : couleurs et police de la charte ; icônes à la fin si le temps le permet |
+| C8 | Charte graphique : bleu `#007BFF` (boutons, liens, en-têtes), gris `#6C757D` (texte, bordures), fond blanc, police Roboto (Arial pour notes), icônes d'une bibliothèque uniforme (FontAwesome ou Material Icons) | 5.1 à 5.4 | fait en partie (`9dc7001`) : couleurs de la charte, police Roboto chargée (`client/index.html`) ; icônes non faites (amélioration) |
 | C9 | Le nouveau front suit les composants et le style existants (`Template`, `style.css`, `fetch` + `credentials: 'include'`) | Cohérence avec l'existant | fait (`0e4a12b`, `9dc7001`) : `Template`, `fetch` + `credentials: 'include'`, classes dédiées dans `styles/loans.css` |
 
 ## Livrables
 
 | # | Livrable | Skill | Où | Statut |
 | --- | --- | --- | --- | --- |
-| L1 | Présentation PowerPoint ou PDF, **nommée avec nom et prénom**, déposée sur Managexam avant la fin des 4 h | `exam-presentation` | Managexam ; exports dans `presentation/` (non versionné) | fait : `presentation/DE-MAUROY-Gautier-bloc3-emprunts.pptx` et `.pdf` (17 slides, export Canva) ; **reste le dépôt sur Managexam avant 18 h** |
+| L1 | Présentation PowerPoint ou PDF, **nommée avec nom et prénom**, déposée sur Managexam avant la fin des 4 h | `exam-presentation` | Managexam ; exports dans `presentation/` (non versionné) | fait : `presentation/DE-MAUROY-Gautier-bloc3-emprunts.pptx` et `.pdf` (17 slides, export Canva), déposée sur Managexam ; version aux couleurs de la charte pour l'oral : `…-oral.pptx` / `.pdf` |
 | L2 | Introduction : importance d'une gestion efficace des emprunts et retours pour une librairie | `exam-presentation` | présentation | fait : slide 2 |
 | L3 | Modélisation : architecture choisie, flux de données, interaction utilisateur | `exam-modelling` | `docs/modelisation.md` + présentation | fait : `b5621c4`, slides 5 à 8 (architecture, cas d'utilisation, séquences emprunt et retour) |
 | L4 | Schéma de la base : tables concernées par l'emprunt et le retour, avec leurs relations | `exam-db-schema` | `docs/schema-bdd.md` + présentation | fait : `docs/schema-bdd.md`, slide 10 |
@@ -69,7 +69,7 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | fait : slides 3 et 4 (emprunt, mes emprunts, retour), captures locales |
 | L9 | Extraits de code | `exam-presentation` | présentation | fait : extrait de `router/loans.js`, slide 11 |
 | L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | fait : slide 16 |
-| L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | en cours : commits au fil de l'eau sur `main` |
+| L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | fait : `main` poussé, dépôt public |
 | L12 | Site déployé en ligne (voulu, fait **en dernier** si le temps le permet) | `exam-deployment` | Render (API + front) + base alwaysdata | fait : <https://bloc-3-exam.onrender.com> (commit `816e5b4`), vérifié en ligne en lecture seule (curl, Chrome et WebKit) ; `docs/deploiement.md` |
 
 La présentation doit contenir, dans cet ordre : Introduction, Modélisation de l'application, Schéma de la Base de
@@ -88,7 +88,7 @@ Conclusion.
 | Vue admin de tous les emprunts, limite du nombre d'emprunts simultanés, prolongation | Non faits. | Pas demandés ; cités en amélioration. |
 | Présentation : « l'application déployée en local » | La démo et les captures se font en local. Le déploiement en ligne est voulu (L12) mais fait en dernier, une fois tout le reste terminé, et chaque déploiement avec l'accord de l'utilisateur. | Le sujet dit « en local » ; le déploiement est un plus, pas une condition. |
 | Failles du projet de départ (liste ci-dessous) | On corrige seulement ce qui empêche le projet de tourner en local et en production (voir « Correctifs bloquants »). Les autres failles, secret JWT compris, sont notées et comprises pour l'oral, et corrigées à la fin seulement si tout le prévu est fini. | Le sujet porte sur les emprunts ; le code ajouté, lui, est sécurisé et n'introduit aucun secret. |
-| C5 « intégrité » alors que `services/database.js` n'ouvre qu'**une connexion partagée** (`createConnection`) | Pas de transaction SQL (sur une connexion partagée, une transaction peut englober les requêtes d'autres utilisateurs) ; `database.js` n'est pas modifié. Emprunt en deux temps : `UPDATE livres … WHERE statut = 'disponible'` (atomique, garantit qu'un livre n'est jamais emprunté deux fois), puis `INSERT` de l'emprunt ; si l'`INSERT` échoue, le livre est remis à `disponible` (compensation). Limite documentée : un arrêt du serveur entre les deux requêtes laisserait un livre `emprunté` sans emprunt. Amélioration : un pool (`createPool`) et une vraie transaction. | La connexion unique est un choix du projet de départ, pas de notre demande ; on la documente comme limite. |
+| C5 « intégrité » alors que `services/database.js` n'ouvre qu'**une connexion partagée** (`createConnection`) | Pas de transaction SQL (sur une connexion partagée, une transaction peut englober les requêtes d'autres utilisateurs)  ; la connexion reste unique (`database.js` ne lit que ses réglages dans l'environnement depuis `351ad64`). Emprunt en deux temps : `UPDATE livres … WHERE statut = 'disponible'` (atomique, garantit qu'un livre n'est jamais emprunté deux fois), puis `INSERT` de l'emprunt ; si l'`INSERT` échoue, le livre est remis à `disponible` (compensation). Limite documentée : un arrêt du serveur entre les deux requêtes laisserait un livre `emprunté` sans emprunt. Amélioration : un pool (`createPool`) et une vraie transaction. | La connexion unique est un choix du projet de départ, pas de notre demande ; on la documente comme limite. |
 | Langue des fichiers existants | Chaque fichier modifié garde sa langue actuelle (messages et commentaires français conservés) ; tout nouveau fichier de code est en anglais ; le texte affiché à l'écran est en français. | Retraduire l'existant ne rapporte rien en 4 h. |
 | Noms SQL | Table et colonnes en français, exactement comme le 4.3 (`emprunts`, `id_emprunt`, …) ; identifiants JavaScript en anglais. | Cohérence avec `livres` / `utilisateurs` et avec le cahier, que le jury a sous les yeux. |
 
@@ -105,7 +105,7 @@ Conclusion.
 | B3 | `.gitignore` : ignorer `webpub/` | Dossier de build du front (`vite build` → `../webpub`), régénéré à chaque build | fait : `991c612` |
 | B4 | Réécriture Render `/api/*` vers l'API | Même rôle que B2 en production ; au moment du déploiement (L12) | fait : `/api/*` réécrit vers l'API, lien direct `/loans` servi, cookie posé sur le domaine du front |
 | B5 | Base locale : `docker-compose.yml` (MariaDB 11.8, init `library.sql` puis `loans.sql`) | MySQL Homebrew inutilisable ; même moteur que la production | fait : `996f1bf`, `database.js` d'origine connecté |
-| B6 | README : lancement local à jour (`docker compose up -d`, proxy, plus besoin de commenter `vite.config.js`) | Le correcteur doit pouvoir lancer le projet | fait (à committer) : `README.md` (`docker compose up -d`, `npm ci`, proxy, tests, version en ligne) |
+| B6 | README : lancement local à jour (`docker compose up -d`, proxy, plus besoin de commenter `vite.config.js`) | Le correcteur doit pouvoir lancer le projet | fait (`5571a58`) : `README.md` (`docker compose up -d`, `npm ci`, proxy, tests, version en ligne) |
 
 `client/.env` et `client/.env.production` restent ignorés par le `.gitignore` : ils ne contiennent que `VITE_BASE_URL`,
 et sans eux le code retombe sur `/`, ce qui convient avec le proxy (B2) et en production. La copie locale de
@@ -154,6 +154,8 @@ formatées par SQL (`DATE_FORMAT(…, '%Y-%m-%d')`), sans modifier `database.js`
   `button { background-color: #f9f9f9 }` gagne, et les boutons existants (« Déconnexion », « Retour à la liste »)
   sont blanc sur blanc, presque invisibles. Les boutons de la fonctionnalité ont des sélecteurs plus précis
   (`styles/loans.css`). Correction de fin : retirer `index.css` et `App.css`, restes du gabarit Vite.
+- Police Roboto déclarée dans `style.css` mais jamais chargée : le texte s'affichait en Arial. **Corrigé** en fin
+  d'examen (feuille Google Fonts dans `client/index.html`), vérifié dans Chrome et WebKit.
 - Mise en page non responsive : en-tête en `width: 100vw` + marges → défilement horizontal même sur ordinateur
   (1500 px pour 1440) ; au téléphone (400 px), barre latérale fixe et page d'environ 1000 px de large.
 - `services/database.js` : connexion unique sans reconnexion → si la base redémarre, l'API reste cassée jusqu'à son
@@ -180,7 +182,7 @@ formatées par SQL (`DATE_FORMAT(…, '%Y-%m-%d')`), sans modifier `database.js`
 - MySQL Homebrew inutilisable (`mysql@8.4` refuse le dossier de données créé par MySQL 9.5) → base locale dans Docker
   (B5).
 - `bcrypt` 5.1.1 sous Node 24 / npm 11 : avertissement `allow-scripts`, mais le module natif fonctionne en local (hash
-  testé). À revérifier sur Render.
+  testé) et sur Render (connexion en ligne réussie).
 - `.gitignore` : voir « Correctifs bloquants » (B3).
 - PDF du sujet exclus du dépôt public (`.git/info/exclude`).
 - MCP Render non authentifié : à reconnecter avant le déploiement (L12).

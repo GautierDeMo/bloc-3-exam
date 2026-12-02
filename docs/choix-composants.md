@@ -41,7 +41,7 @@ La place de chaque pièce est sur le [diagramme d'architecture](modelisation.md#
 | Aucune nouvelle dépendance | La stack suffit : requêtes préparées de `mysql2` contre l'injection SQL, échappement automatique de React contre le XSS, `Date` de JavaScript pour les dates |
 | Table `emprunts` (`config/loans.sql`), clés étrangères `RESTRICT`, `CHECK` sur les dates | Structure imposée par le cahier (4.3) ; historique conservé ; règle des 30 jours garantie aussi par la base (détail dans `schema-bdd.md`) |
 | `router/loans.js`, monté derrière le `authenticateToken` existant | Une seule vérification du JWT, sans recopier le secret ; l'utilisateur vient toujours du jeton, jamais du corps de la requête |
-| `async/await` sur la connexion existante (`.promise()`) | L'emprunt en deux temps et sa compensation restent lisibles ; `database.js` n'est pas modifié |
+| `async/await` sur la connexion existante (`.promise()`) | L'emprunt en deux temps et sa compensation restent lisibles ; la connexion unique de `database.js` est gardée |
 | Emprunt : `UPDATE … WHERE statut = 'disponible'`, puis `INSERT`, puis compensation en cas d'échec | Empêche le double emprunt sans transaction, impossible sur la connexion partagée (voir `notes-techniques.md`) |
 | Retour : un seul `UPDATE emprunts JOIN livres` | Emprunt et livre mis à jour ensemble, de façon atomique |
 | Même réponse 404 pour un emprunt inconnu, d'un autre ou déjà rendu | Ne rien révéler des emprunts des autres utilisateurs |
@@ -54,5 +54,6 @@ La place de chaque pièce est sur le [diagramme d'architecture](modelisation.md#
 | `styles/loans.css`, classes dédiées | Les styles globaux du projet (`button`, `form`, `index.css`) cassaient les nouveaux éléments |
 | Proxy Vite `/api` | En local, front et API sur la même origine, comme en production, sans modifier le CORS |
 | MariaDB 11.8 à la place de MySQL, en local via `docker-compose.yml` | Moteur de la base de production (alwaysdata) ; `library.sql` s'y charge tel quel (testé) ; base locale recréée avec ses données de démo en une commande ; le MySQL installé sur la machine était inutilisable |
+| Réglages de la base et `JWT_SECRET` lus dans l'environnement, TLS si `DB_SSL=true` | La base de production n'est pas en local et exige TLS ; le secret JWT du projet fourni était public (jeton admin forgeable en ligne) ; les valeurs locales restent en défaut |
 | `package-lock.json` (racine et `client/`) | Versions figées : `npm ci` réinstalle exactement les mêmes, en local comme sur Render |
 | Script `npm start` (`node app.js`) | Commande de démarrage de Render ; le script existant `prod` lance `nodemon`, un outil de développement qui relance le serveur à chaque modification |
