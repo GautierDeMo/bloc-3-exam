@@ -6,6 +6,8 @@ node_modules/
 # Builds
 dist/
 build/
+# Front build (client/vite.config.js outDir), served by Express
+webpub/
 
 # Local environment files (secrets)
 .env
