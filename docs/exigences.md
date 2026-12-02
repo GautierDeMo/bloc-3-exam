@@ -28,32 +28,32 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 
 | # | Exigence | Citation du sujet | Statut |
 | --- | --- | --- | --- |
-| F1 | Seul un utilisateur authentifié peut emprunter | « Un utilisateur authentifié peut emprunter un livre disponible » | à faire |
-| F2 | Seul un livre disponible peut être emprunté (refus sinon, y compris si deux demandes arrivent en même temps) | « emprunter un livre disponible » | à faire |
-| F3 | L'utilisateur choisit la date de retour prévue au moment de l'emprunt | 2.3 : « en spécifiant la date de retour prévue » | à faire |
-| F4 | La date de retour prévue ne dépasse pas 30 jours après la date d'emprunt (contrôle côté serveur) | « Chaque emprunt est limité à 30 jours » | à faire |
-| F5 | Emprunter fait passer le livre à `emprunté` | 4.2 : « statut : Statut d'emprunt du livre (disponible ou emprunté) » | à faire |
-| F6 | Un message de retard apparaît sur le compte de l'utilisateur, sans action de sa part, **uniquement** quand un emprunt non rendu dure depuis plus de 30 jours (`date_emprunt` + 30 jours dépassée) ; rien avant | Sujet : « Après cette période, des rappels automatiques sont envoyés à l'utilisateur » ; 2.3 : « Un message apparaît sur le compte de l'utilisateur si l'emprunt dépasse 30 jours » | à faire |
-| F7 | L'utilisateur voit **tous** ses emprunts (en cours et rendus) | « voir tous les livres qu'ils ont empruntés » ; 2.3 « visualiser leurs emprunts » | à faire |
-| F8 | Chaque emprunt affiche sa date de retour prévue | « et la date de retour prévue » | à faire |
-| F9 | L'utilisateur déclare le retour d'un livre, à tout moment (avant ou après l'échéance) | « signaler un retour de livre » ; 2.3 « à tout moment déclarer le retour » | à faire |
-| F10 | Le retour enregistre la date de retour effective et remet le livre à `disponible` | 4.3 : « date_retour_effective : Date de retour effective » | à faire |
-| F11 | Un utilisateur ne voit et ne rend que **ses** emprunts | « leurs emprunts » ; 3.2 « éviter des usurpations d'identité ou des accès non autorisés » | à faire |
-| F12 | Une interface d'emprunt dans le front (bouton sur la liste / le détail du livre, page « Mes emprunts ») | « Interface d'emprunt » | à faire |
+| F1 | Seul un utilisateur authentifié peut emprunter | « Un utilisateur authentifié peut emprunter un livre disponible » | fait (à committer) : `router/loans.js` derrière `authenticateToken` ; sans cookie → 401 (curl), invitation à se connecter (navigateur) |
+| F2 | Seul un livre disponible peut être emprunté (refus sinon, y compris si deux demandes arrivent en même temps) | « emprunter un livre disponible » | fait (à committer) : livre emprunté → 409 ; deux emprunts simultanés du même livre → 201 et 409 (curl) |
+| F3 | L'utilisateur choisit la date de retour prévue au moment de l'emprunt | 2.3 : « en spécifiant la date de retour prévue » | fait (à committer) : champ date de `BorrowForm.jsx`, J+30 par défaut, bornes J+1 à J+30 |
+| F4 | La date de retour prévue ne dépasse pas 30 jours après la date d'emprunt (contrôle côté serveur) | « Chaque emprunt est limité à 30 jours » | fait (à committer) : J+31 et jour même → 400 (API) ; `CHECK` en base en plus |
+| F5 | Emprunter fait passer le livre à `emprunté` | 4.2 : « statut : Statut d'emprunt du livre (disponible ou emprunté) » | fait (à committer) : statut `emprunté` après le 201 (curl) |
+| F6 | Un message de retard apparaît sur le compte de l'utilisateur, sans action de sa part, **uniquement** quand un emprunt non rendu dure depuis plus de 30 jours (`date_emprunt` + 30 jours dépassée) ; rien avant | Sujet : « Après cette période, des rappels automatiques sont envoyés à l'utilisateur » ; 2.3 : « Un message apparaît sur le compte de l'utilisateur si l'emprunt dépasse 30 jours » | fait (à committer) : alerte dans la barre latérale (toutes les pages) + bandeau sur « Mes emprunts » ; emprunt de démo à 40 jours, Chrome et WebKit |
+| F7 | L'utilisateur voit **tous** ses emprunts (en cours et rendus) | « voir tous les livres qu'ils ont empruntés » ; 2.3 « visualiser leurs emprunts » | fait (à committer) : `GET /api/loans` + `MyLoans.jsx` (en cours et rendus) |
+| F8 | Chaque emprunt affiche sa date de retour prévue | « et la date de retour prévue » | fait (à committer) : colonne « Retour prévu le » |
+| F9 | L'utilisateur déclare le retour d'un livre, à tout moment (avant ou après l'échéance) | « signaler un retour de livre » ; 2.3 « à tout moment déclarer le retour » | fait (à committer) : bouton « Signaler le retour » + confirmation ; parcours emprunt → retour dans Chrome |
+| F10 | Le retour enregistre la date de retour effective et remet le livre à `disponible` | 4.3 : « date_retour_effective : Date de retour effective » | fait (à committer) : `date_retour_effective` et statut `disponible` en une seule requête (curl) |
+| F11 | Un utilisateur ne voit et ne rend que **ses** emprunts | « leurs emprunts » ; 3.2 « éviter des usurpations d'identité ou des accès non autorisés » | fait (à committer) : liste filtrée sur `req.user.id` ; rendre l'emprunt d'un autre → 404 (curl) |
+| F12 | Une interface d'emprunt dans le front (bouton sur la liste / le détail du livre, page « Mes emprunts ») | « Interface d'emprunt » | fait (à committer) : `BorrowForm.jsx` (détail du livre), `MyLoans.jsx` (`/loans`), lien « Emprunter » dans la liste |
 
 ## Contraintes
 
 | # | Contrainte | Citation du sujet | Statut |
 | --- | --- | --- | --- |
-| C1 | Table `emprunts` conforme au 4.3 : `id_emprunt`, `id_utilisateur`, `id_livre`, `date_emprunt`, `date_retour_prevue`, `date_retour_effective` (NULL tant que non rendu), types INT / DATE | 4.3 (tableau) | fait : `config/loans.sql`, testé sur MySQL 8.0 et MariaDB 11.8 (à committer) |
-| C2 | Relations : `id_utilisateur` → `utilisateurs.id`, `id_livre` → `livres.id` (clés étrangères `ON DELETE RESTRICT`) | 4.3 : « Référence à l'ID de l'utilisateur / du livre » ; sujet : « tables concernées … avec leurs relations » | fait : `config/loans.sql`, refus testés (id inconnu, suppression d'un parent) (à committer) |
-| C3 | Back-end en JavaScript, front en HTML / CSS / JS (stack existante conservée) | 3.1 | à faire |
-| C4 | Sessions sécurisées : routes d'emprunt protégées par le JWT du cookie, identité lue dans le jeton, jamais dans le corps de la requête. Protection posée au branchement dans `server.js` avec le `authenticateToken` existant (`router.use('/api/loans', authenticateToken, loansRouter)`) : le secret n'est pas recopié | 3.2 « Sessions sécurisées » | à faire |
-| C5 | Intégrité : emprunt et changement de statut du livre atomiques (transaction ou `UPDATE … WHERE statut = 'disponible'` + contrôle des lignes modifiées) | Sujet : « garantir la confidentialité, l'intégrité et la sécurité des données » | à faire |
-| C6 | Requêtes SQL préparées, entrées validées côté serveur (id numérique, date valide), erreurs sans détail technique ni plantage du serveur | Idem | à faire |
-| C7 | Aucun secret en dur dans le code ajouté : lu par variable d'environnement, `.env` non versionné, `.env.example` fourni | Règle de l'équipe ; 3.2 | à faire |
-| C8 | Charte graphique : bleu `#007BFF` (boutons, liens, en-têtes), gris `#6C757D` (texte, bordures), fond blanc, police Roboto (Arial pour notes), icônes d'une bibliothèque uniforme (FontAwesome ou Material Icons) | 5.1 à 5.4 | à faire |
-| C9 | Le nouveau front suit les composants et le style existants (`Template`, `style.css`, `fetch` + `credentials: 'include'`) | Cohérence avec l'existant | à faire |
+| C1 | Table `emprunts` conforme au 4.3 : `id_emprunt`, `id_utilisateur`, `id_livre`, `date_emprunt`, `date_retour_prevue`, `date_retour_effective` (NULL tant que non rendu), types INT / DATE | 4.3 (tableau) | fait : `996f1bf`, testé sur MySQL 8.0 et MariaDB 11.8 |
+| C2 | Relations : `id_utilisateur` → `utilisateurs.id`, `id_livre` → `livres.id` (clés étrangères `ON DELETE RESTRICT`) | 4.3 : « Référence à l'ID de l'utilisateur / du livre » ; sujet : « tables concernées … avec leurs relations » | fait : `996f1bf`, refus testés (id inconnu, suppression d'un parent) |
+| C3 | Back-end en JavaScript, front en HTML / CSS / JS (stack existante conservée) | 3.1 | fait (à committer) : Express et React existants, aucune dépendance ajoutée |
+| C4 | Sessions sécurisées : routes d'emprunt protégées par le JWT du cookie, identité lue dans le jeton, jamais dans le corps de la requête. Protection posée au branchement dans `server.js` avec le `authenticateToken` existant (`router.use('/api/loans', authenticateToken, loansRouter)`) : le secret n'est pas recopié | 3.2 « Sessions sécurisées » | fait (à committer) : `server.js`, `req.user.id` seul utilisé |
+| C5 | Intégrité : emprunt et changement de statut du livre atomiques (transaction ou `UPDATE … WHERE statut = 'disponible'` + contrôle des lignes modifiées) | Sujet : « garantir la confidentialité, l'intégrité et la sécurité des données » | fait (à committer) : `UPDATE` conditionnel + compensation ; retour en une requête |
+| C6 | Requêtes SQL préparées, entrées validées côté serveur (id numérique, date valide), erreurs sans détail technique ni plantage du serveur | Idem | fait (à committer) : requêtes préparées, `bookId` / id / date validés, aucun `throw`, 500 générique |
+| C7 | Aucun secret en dur dans le code ajouté : lu par variable d'environnement, `.env` non versionné, `.env.example` fourni | Règle de l'équipe ; 3.2 | en cours : aucun secret ajouté ; `.env.example` (`PORT`, `BASE_URL`) à faire au déploiement |
+| C8 | Charte graphique : bleu `#007BFF` (boutons, liens, en-têtes), gris `#6C757D` (texte, bordures), fond blanc, police Roboto (Arial pour notes), icônes d'une bibliothèque uniforme (FontAwesome ou Material Icons) | 5.1 à 5.4 | en cours (à committer) : couleurs et police de la charte ; icônes à la fin si le temps le permet |
+| C9 | Le nouveau front suit les composants et le style existants (`Template`, `style.css`, `fetch` + `credentials: 'include'`) | Cohérence avec l'existant | fait (à committer) : `Template`, `fetch` + `credentials: 'include'`, classes dédiées dans `styles/loans.css` |
 
 ## Livrables
 
@@ -69,7 +69,7 @@ Durée : **4 heures**, fin à **18 h** : présentation à déposer sur Managexam
 | L8 | Démonstration : captures (ou partage d'écran) de l'application **en local**, étapes d'emprunt **et** de retour | `exam-browser-check` | présentation | à faire |
 | L9 | Extraits de code | `exam-presentation` | présentation | à faire |
 | L10 | Conclusion : réflexions, améliorations possibles, perspectives | `exam-presentation` | présentation | à faire |
-| L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | à faire |
+| L11 | Code source versionné | `split-and-commit` | <https://github.com/GautierDeMo/bloc-3-exam> | en cours : commits au fil de l'eau sur `main` |
 | L12 | Site déployé en ligne (voulu, fait **en dernier** si le temps le permet) | `exam-deployment` | Render (API + front) + base alwaysdata | à faire |
 
 La présentation doit contenir, dans cet ordre : Introduction, Modélisation de l'application, Schéma de la Base de
@@ -100,10 +100,10 @@ Conclusion.
 
 | # | Correctif | Pourquoi | Statut |
 | --- | --- | --- | --- |
-| B1 | `app.js` : `baseUrl` et `path` non définis ; port lu dans `PORT` (comme dans la version d'origine du formateur) | Le serveur plante au démarrage, en local comme en production ; Render impose son port | fait : démarrage vérifié (à committer) |
-| B2 | `client/vite.config.js` : proxy `/api` → `http://localhost:3000` | En local, le front (5173) ne joint pas l'API ; le proxy évite de toucher au CORS et reproduit la production (même origine) | fait : livres, connexion et session testés via `localhost:5173/api` (à committer) |
-| B3 | `.gitignore` : ignorer `webpub/` | Dossier de build du front (`vite build` → `../webpub`), régénéré à chaque build | fait (à committer) |
-| B5 | Base locale : `docker-compose.yml` (MariaDB 11.8, init `library.sql` puis `loans.sql`) | MySQL Homebrew inutilisable ; même moteur que la production | fait : `database.js` d'origine connecté, emprunts lus |
+| B1 | `app.js` : `baseUrl` et `path` non définis ; port lu dans `PORT` (comme dans la version d'origine du formateur) | Le serveur plante au démarrage, en local comme en production ; Render impose son port | fait : `991c612`, démarrage vérifié |
+| B2 | `client/vite.config.js` : proxy `/api` → `http://localhost:3000` | En local, le front (5173) ne joint pas l'API ; le proxy évite de toucher au CORS et reproduit la production (même origine) | fait : `991c612`, livres, connexion et session testés via `localhost:5173/api` |
+| B3 | `.gitignore` : ignorer `webpub/` | Dossier de build du front (`vite build` → `../webpub`), régénéré à chaque build | fait : `991c612` |
+| B5 | Base locale : `docker-compose.yml` (MariaDB 11.8, init `library.sql` puis `loans.sql`) | MySQL Homebrew inutilisable ; même moteur que la production | fait : `996f1bf`, `database.js` d'origine connecté |
 | B6 | README : lancement local à jour (`docker compose up -d`, proxy, plus besoin de commenter `vite.config.js`) | Le correcteur doit pouvoir lancer le projet | à faire |
 | B4 | Réécriture Render `/api/*` vers l'API | Même rôle que B2 en production ; au moment du déploiement (L12) | à faire |
 
@@ -147,6 +147,14 @@ formatées par SQL (`DATE_FORMAT(…, '%Y-%m-%d')`), sans modifier `database.js`
   ISO UTC, voir le piège `mysql2` ci-dessus).
 - `Login.jsx` / `Register.jsx` : liens `${base}/register` et `${base}/login` → avec `base = '/'` cela donne
   `//register`, une URL vers l'hôte « register » (lien cassé). La barre latérale, elle, fonctionne.
+- `main.jsx` importe `index.css` (gabarit Vite) **après** `App` et donc après `style.css` : son
+  `button { background-color: #f9f9f9 }` gagne, et les boutons existants (« Déconnexion », « Retour à la liste »)
+  sont blanc sur blanc, presque invisibles. Les boutons de la fonctionnalité ont des sélecteurs plus précis
+  (`styles/loans.css`). Correction de fin : retirer `index.css` et `App.css`, restes du gabarit Vite.
+- Mise en page non responsive : en-tête en `width: 100vw` + marges → défilement horizontal même sur ordinateur
+  (1500 px pour 1440) ; au téléphone (400 px), barre latérale fixe et page d'environ 1000 px de large.
+- `services/database.js` : connexion unique sans reconnexion → si la base redémarre, l'API reste cassée jusqu'à son
+  propre redémarrage (constaté pendant les tests).
 - `BookDetails.jsx` : la suppression ne fait qu'un `console.log`. `SideBar.jsx` : lien `/profile` vers une page qui
   n'existe pas (cahier 2.1 non fait). `GET /api/statistics` non protégée.
 - `config/library.sql` : `utilisateurs.email` **non `UNIQUE`** → deux comptes peuvent partager un e-mail (pas de
