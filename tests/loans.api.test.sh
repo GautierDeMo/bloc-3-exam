@@ -19,7 +19,7 @@ DB_CONTAINER="${DB_CONTAINER:-bloc3_library_db}"
 DB_NAME="${DB_NAME:-library}"
 DB_USER="${DB_USER:-libr}"
 cd "$(dirname "$0")/.." || exit 2
-DB_PASSWORD="${DB_PASSWORD:-$(sed -n "s/.*password: '\(.*\)'.*/\1/p" services/database.js)}"
+DB_PASSWORD="${DB_PASSWORD:-$(sed -n "/password:/s/.*'\(.*\)'.*/\1/p" services/database.js)}"
 
 # Never run against a remote server by mistake: the script writes data
 case "$API_URL" in
