@@ -49,7 +49,7 @@ Bouton : Site en ligne
 
 **Architecture**
 [IMAGE : diagramme d'architecture]
-- L'architecture existante est gardée : React, API Express, base MariaDB
+- Le découpage du projet est gardé : front React, API Express, base de données ; la base passe de MySQL à MariaDB 11.8, le moteur de production
 - L'emprunt s'ajoute comme un routeur derrière le middleware d'authentification existant
 Logos : React, Express, MariaDB, Render — Bouton : docs/modelisation.md
 
