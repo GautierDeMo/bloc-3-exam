@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import BorrowForm from './BorrowForm';
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const BookDetails = () => {
@@ -50,6 +51,11 @@ const BookDetails = () => {
                 <p>ISBN : {book.isbn}</p>
                 <p>URL de l'image : {book.photo_url}</p>
             </div>
+            <BorrowForm
+                bookId={bookId}
+                status={book.statut}
+                onBorrowed={() => setBook({ ...book, statut: 'emprunté' })}
+            />
             <div className="back-button">
                 <button onClick={handleBack}>Retour à la liste des livres</button>
                 {userRole === 'admin' && (

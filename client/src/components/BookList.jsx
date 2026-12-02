@@ -57,7 +57,12 @@ const BookList = () => {
                                 <td>{book.auteur}</td>
                                 <td>{book.date_publication}</td>
                                 <td>{book.statut}</td>
-                                <td><a href={`${base}book/${book.id}`}>Voir les détails</a></td>
+                                <td>
+                                    <a href={`${base}book/${book.id}`}>Voir les détails</a>
+                                    {book.statut === 'disponible' && userRole && userRole !== 'Guest' && (
+                                        <><br /><a href={`${base}book/${book.id}`}>Emprunter</a></>
+                                    )}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
